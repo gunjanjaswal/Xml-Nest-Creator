@@ -103,6 +103,12 @@ class XMLNC_Ping {
 			return;
 		}
 
+		// Skip noindex and password-protected posts.
+		$skip_noindex = ! isset( $options['exclude_noindex'] ) || ! empty( $options['exclude_noindex'] );
+		if ( $skip_noindex && ! xmlnc_is_indexable( $post ) ) {
+			return;
+		}
+
 		$url = get_permalink( $post );
 		if ( ! $url ) {
 			return;

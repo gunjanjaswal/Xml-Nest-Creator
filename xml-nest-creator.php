@@ -3,12 +3,12 @@
  * Plugin Name: XML Nest Creator
  * Plugin URI:  https://github.com/gunjanjaswal/xml-nest-creator
  * Description: A simple XML creator for posts, pages, categories (or others) that generates a sitemap.xml and overrides popular SEO plugins specifically for the XML sitemap.
- * Version:     1.2.1
+ * Version:     1.3.0
  * Author:      Gunjan Jaswal
  * Author URI:  https://gunjanjaswal.me
  * Text Domain: xml-nest-creator
  * Requires at least: 5.5
- * Tested up to: 7.1
+ * Tested up to: 7.2
  * Requires PHP: 7.4
  * License:     GPLv2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -20,7 +20,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 define( 'XMLNC_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'XMLNC_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
-define( 'XMLNC_VERSION', '1.2.1' );
+define( 'XMLNC_VERSION', '1.3.0' );
 
 // Maximum number of URLs per sub-sitemap before pagination kicks in.
 define( 'XMLNC_PER_PAGE', 2000 );
@@ -31,6 +31,36 @@ require_once XMLNC_PLUGIN_DIR . 'includes/class-xmlnc-core.php';
 require_once XMLNC_PLUGIN_DIR . 'includes/class-xmlnc-ping.php';
 require_once XMLNC_PLUGIN_DIR . 'includes/class-xmlnc-settings.php';
 require_once XMLNC_PLUGIN_DIR . 'includes/class-xmlnc-metabox.php';
+
+/**
+ * Whether a post may be indexed: false when Yoast SEO or Rank Math mark it
+ * noindex, or when it is password protected.
+ *
+ * @param WP_Post $post Post object.
+ * @return bool
+ */
+function xmlnc_is_indexable( $post ) {
+	if ( '' !== (string) $post->post_password ) {
+		return false;
+	}
+
+	// Yoast SEO: 1 = noindex, 2 = index, empty = post type default.
+	if ( '1' === (string) get_post_meta( $post->ID, '_yoast_wpseo_meta-robots-noindex', true ) ) {
+		return false;
+	}
+
+	// Rank Math: array of robots directives, possibly still serialized.
+	$rank_math = maybe_unserialize( get_post_meta( $post->ID, 'rank_math_robots', true ) );
+	if ( is_array( $rank_math ) ) {
+		if ( in_array( 'noindex', $rank_math, true ) ) {
+			return false;
+		}
+	} elseif ( is_string( $rank_math ) && false !== strpos( $rank_math, 'noindex' ) ) {
+		return false;
+	}
+
+	return true;
+}
 
 // Initialize the plugin classes.
 function xmlnc_init_plugin() {

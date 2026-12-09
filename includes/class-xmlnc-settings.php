@@ -92,6 +92,14 @@ class XMLNC_Settings {
 		);
 
 		add_settings_field(
+			'xmlnc_exclude_noindex',
+			__( 'Hidden Content', 'xml-nest-creator' ),
+			array( $this, 'render_exclude_noindex_field' ),
+			'xml-nest-creator',
+			'xmlnc_options_section'
+		);
+
+		add_settings_field(
 			'xmlnc_robots',
 			'robots.txt',
 			array( $this, 'render_robots_field' ),
@@ -144,6 +152,7 @@ class XMLNC_Settings {
 		$sanitized['images_in_content']  = empty( $input['images_in_content'] ) ? 0 : 1;
 		$sanitized['robots']             = empty( $input['robots'] ) ? 0 : 1;
 		$sanitized['indexnow']           = empty( $input['indexnow'] ) ? 0 : 1;
+		$sanitized['exclude_noindex']    = empty( $input['exclude_noindex'] ) ? 0 : 1;
 
 		return $sanitized;
 	}
@@ -233,6 +242,18 @@ class XMLNC_Settings {
 		<label>
 			<input type="checkbox" name="xmlnc_options[images_in_content]" value="1" <?php checked( $checked ); ?>>
 			Also include images found in the post content, not only the featured image. (Requires Image Sitemap above. Up to 100 images per post.)
+		</label>
+		<?php
+	}
+
+	public function render_exclude_noindex_field() {
+		$options = get_option( 'xmlnc_options' );
+		// Default on when the option has never been saved.
+		$checked = ! isset( $options['exclude_noindex'] ) || ! empty( $options['exclude_noindex'] );
+		?>
+		<label>
+			<input type="checkbox" name="xmlnc_options[exclude_noindex]" value="1" <?php checked( $checked ); ?>>
+			<?php esc_html_e( 'Leave out posts set to noindex in Yoast SEO or Rank Math, and password-protected posts. They are also not sent to IndexNow.', 'xml-nest-creator' ); ?>
 		</label>
 		<?php
 	}

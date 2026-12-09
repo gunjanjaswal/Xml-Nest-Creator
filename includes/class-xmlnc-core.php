@@ -188,6 +188,7 @@ class XMLNC_Core {
 
 		$default_priority   = isset( $options['priority'] ) ? $options['priority'] : '';
 		$default_changefreq = isset( $options['changefreq'] ) ? $options['changefreq'] : '';
+		$skip_noindex       = ! isset( $options['exclude_noindex'] ) || ! empty( $options['exclude_noindex'] );
 
 		$args = array(
 			'post_type'              => $post_type,
@@ -223,8 +224,24 @@ class XMLNC_Core {
 			echo '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";
 		}
 
+		// With "Your latest posts" on the front page, the homepage is not a post,
+		// so list it once in the first sub-sitemap the index links to.
+		if ( 1 === $page && 'posts' === get_option( 'show_on_front' ) && $post_type === $this->home_sitemap_post_type( $post_types ) ) {
+			$home_modified = $this->latest_post_modified( 'post' );
+			echo "\t<url>\n";
+			echo "\t\t<loc>" . esc_url( home_url( '/' ) ) . "</loc>\n";
+			if ( $home_modified ) {
+				echo "\t\t<lastmod>" . esc_html( $home_modified ) . "</lastmod>\n";
+			}
+			echo "\t</url>\n";
+		}
+
 		if ( $query->have_posts() ) {
 			foreach ( $query->posts as $post ) {
+				if ( $skip_noindex && ! xmlnc_is_indexable( $post ) ) {
+					continue;
+				}
+
 				$post_id    = $post->ID;
 				$url        = get_permalink( $post_id );
 				$modified   = get_post_modified_time( 'c', true, $post_id );
@@ -339,6 +356,32 @@ class XMLNC_Core {
 		}
 
 		echo '</urlset>';
+	}
+
+	/**
+	 * The post type whose first sub-sitemap carries the homepage URL: the page
+	 * sitemap when it is listed in the index, otherwise the first one listed.
+	 *
+	 * @param string[] $post_types Enabled post types.
+	 * @return string Post type name, or empty string when none is listed.
+	 */
+	private function home_sitemap_post_type( $post_types ) {
+		$listed = array();
+		foreach ( $post_types as $pt ) {
+			if ( ! post_type_exists( $pt ) ) {
+				continue;
+			}
+			$counts = wp_count_posts( $pt );
+			if ( isset( $counts->publish ) && (int) $counts->publish > 0 ) {
+				$listed[] = $pt;
+			}
+		}
+
+		if ( in_array( 'page', $listed, true ) ) {
+			return 'page';
+		}
+
+		return $listed ? $listed[0] : '';
 	}
 
 	/**

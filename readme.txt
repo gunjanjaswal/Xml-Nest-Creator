@@ -3,7 +3,7 @@ Contributors: gunjanjaswal
 Tags: simple xml generator, simple sitemap, xml generator, sitemap, seo
 Requires at least: 5.5
 Tested up to: 7.2
-Stable tag: 1.2.1
+Stable tag: 1.3.0
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -50,6 +50,10 @@ You can reach out to Gunjan Jaswal via [hello@gunjanjaswal.me](mailto:hello@gunj
 1. The XML Nest Creator Settings Page where you dictate indexation rules.
 
 == Changelog ==
+
+= 1.3.0 =
+* New: a "Hidden Content" option, on by default. Posts marked noindex in Yoast SEO or Rank Math and password-protected posts are left out of the sitemap and are no longer sent to IndexNow, so search engines are not pointed at pages they are told not to index.
+* Fix: when Settings > Reading shows "Your latest posts" on the front page, the homepage URL was missing from the sitemap. It is now listed once, in the page sitemap (or the first post type sitemap if pages are not included).
 
 = 1.2.1 =
 * Tested and confirmed compatible with WordPress 7.1.4.
