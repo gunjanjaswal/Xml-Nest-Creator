@@ -2,7 +2,7 @@
 Contributors: gunjanjaswal
 Tags: simple xml generator, simple sitemap, xml generator, sitemap, seo
 Requires at least: 5.5
-Tested up to: 7.1.5
+Tested up to: 7.2
 Stable tag: 1.2.1
 Requires PHP: 7.4
 License: GPLv2 or later
