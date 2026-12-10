@@ -3,12 +3,11 @@
  * Plugin Name: XML Nest Creator
  * Plugin URI:  https://github.com/gunjanjaswal/xml-nest-creator
  * Description: A simple XML creator for posts, pages, categories (or others) that generates a sitemap.xml and overrides popular SEO plugins specifically for the XML sitemap.
- * Version:     1.3.1
+ * Version:     1.3.2
  * Author:      Gunjan Jaswal
  * Author URI:  https://gunjanjaswal.me
  * Text Domain: xml-nest-creator
  * Requires at least: 5.5
- * Tested up to: 7.2
  * Requires PHP: 7.4
  * License:     GPLv2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -20,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 define( 'XMLNC_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'XMLNC_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
-define( 'XMLNC_VERSION', '1.3.1' );
+define( 'XMLNC_VERSION', '1.3.2' );
 
 // Maximum number of URLs per sub-sitemap before pagination kicks in.
 define( 'XMLNC_PER_PAGE', 2000 );

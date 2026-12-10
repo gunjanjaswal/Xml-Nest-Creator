@@ -2,7 +2,7 @@
   <h1>🗺️ XML Nest Creator</h1>
   <p><strong>A simple, highly customizable and conflict-free XML Sitemap Generator for WordPress.</strong></p>
   
-  [![Version](https://img.shields.io/badge/version-1.3.1-blue.svg)](https://wordpress.org/plugins/xml-nest-creator/)
+  [![Version](https://img.shields.io/badge/version-1.3.2-blue.svg)](https://wordpress.org/plugins/xml-nest-creator/)
   [![WordPress](https://img.shields.io/badge/WordPress-5.5+-green.svg)](https://wordpress.org)
   [![Tested up to](https://img.shields.io/badge/tested_up_to-7.2-green.svg)](https://wordpress.org)
   [![PHP](https://img.shields.io/badge/PHP-7.4+-777BB4.svg)](https://www.php.net)
@@ -66,6 +66,9 @@ Maintained and developed by **Gunjan Jaswal**.
 * 🔌 WordPress.org: [xml-nest-creator](https://wordpress.org/plugins/xml-nest-creator/)
 
 ## 📝 Changelog
+
+### 1.3.2
+- Moved the "Tested up to" value out of the main plugin file. It now lives only in readme.txt, as WordPress.org requires. No feature changes.
 
 ### 1.3.1
 - Security: the noindex check no longer turns Rank Math robots meta back into PHP objects, closing a way for post authors to inject objects through a custom field.
