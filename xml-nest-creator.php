@@ -3,7 +3,7 @@
  * Plugin Name: XML Nest Creator
  * Plugin URI:  https://github.com/gunjanjaswal/xml-nest-creator
  * Description: A simple XML creator for posts, pages, categories (or others) that generates a sitemap.xml and overrides popular SEO plugins specifically for the XML sitemap.
- * Version:     1.3.0
+ * Version:     1.3.1
  * Author:      Gunjan Jaswal
  * Author URI:  https://gunjanjaswal.me
  * Text Domain: xml-nest-creator
@@ -20,7 +20,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 define( 'XMLNC_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'XMLNC_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
-define( 'XMLNC_VERSION', '1.3.0' );
+define( 'XMLNC_VERSION', '1.3.1' );
 
 // Maximum number of URLs per sub-sitemap before pagination kicks in.
 define( 'XMLNC_PER_PAGE', 2000 );
@@ -50,7 +50,12 @@ function xmlnc_is_indexable( $post ) {
 	}
 
 	// Rank Math: array of robots directives, possibly still serialized.
-	$rank_math = maybe_unserialize( get_post_meta( $post->ID, 'rank_math_robots', true ) );
+	// Never rebuild objects from meta that post authors can edit.
+	$rank_math = get_post_meta( $post->ID, 'rank_math_robots', true );
+	if ( is_string( $rank_math ) && is_serialized( $rank_math ) ) {
+		// phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.serialize_unserialize -- Objects are disallowed.
+		$rank_math = unserialize( trim( $rank_math ), array( 'allowed_classes' => false ) );
+	}
 	if ( is_array( $rank_math ) ) {
 		if ( in_array( 'noindex', $rank_math, true ) ) {
 			return false;

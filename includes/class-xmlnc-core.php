@@ -296,7 +296,8 @@ class XMLNC_Core {
 
 		if ( ! empty( $options['images_in_content'] ) ) {
 			$post = get_post( $post_id );
-			if ( $post && '' !== (string) $post->post_content
+			// Images inside password-protected content stay private.
+			if ( $post && '' !== (string) $post->post_content && '' === (string) $post->post_password
 				&& preg_match_all( '/<img[^>]+src\s*=\s*["\']([^"\']+)["\']/i', $post->post_content, $m ) ) {
 				foreach ( $m[1] as $found ) {
 					$found = trim( $found );
